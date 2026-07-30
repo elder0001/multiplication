@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multiplication table range</title>
+  </head>
+  <body>
+    <input type="text" id="inputValueOne" placeholder="input number" />
+    <input type="text" id="inputValueTwo" placeholder="input number" />
+    <button id="generator">Generate</button>
+    <div id="screen"></div>
+    we want to make a multiplication table from the first number to the second
+    number
+  </body>
+</html>
+<script>
+  let inputValueOne = document.getElementById("inputValueOne");
+  let inputValueTwo = document.getElementById("inputValueTwo");
+  let generator = document.getElementById("generator");
+  let screen = document.getElementById("screen");
+  screen.innerHTML = "";
+  let num1 = 0;
+  let num2 = 0;
+  generator.onclick = function () {
+    num1 = Number(inputValueOne.value);
+    num2 = Number(inputValueTwo.value);
+    screen.innerHTML = "";
+    for (let i = num1; i <= num2; i++) {
+      for (let j = 1; j <= 12; j++) {
+        screen.innerHTML += `${i} * ${j} = ${i * j} <br>`;
+      }
+      screen.innerHTML += "<br>";
+    }
+  };
+</script>
